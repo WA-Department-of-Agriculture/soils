@@ -94,7 +94,7 @@ convert_to_numeric <- function(
     }
   }
 
-  # Perform conversion --------------------------------------------------------
+  # Perform conversion
 
   suppressWarnings(
     data |>

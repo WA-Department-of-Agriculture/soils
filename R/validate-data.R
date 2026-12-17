@@ -169,7 +169,7 @@ check_input_structure <- function(input) {
     issues <- c(issues, list(new_issue("error", msg)))
   }
 
-  if (!is.data.frame(input$data) && !is.data.frame(input$data_dict)) {
+  if (!is.data.frame(input$data) || !is.data.frame(input$data_dict)) {
     msg <- cli::format_inline(
       "{.val data} and {.val data_dict} must be dataframes."
     )
@@ -265,7 +265,9 @@ check_input_structure <- function(input) {
 #'
 #' @keywords internal
 is_gate_pass <- function(gate_result) {
-  !is.null(gate_result$data) && !is.null(gate_result$data_dict)
+  !is.null(gate_result$data) &&
+    !is.null(gate_result$data_dict) &&
+    isTRUE(gate_result$passed)
 }
 
 # Errors: independent checks ---------------------------------------------------
@@ -854,7 +856,7 @@ check_large_measurement_groups <- function(data_dict) {
 
   msg <- c(
     "Some measurement groups contain more than 8 measurements.",
-    "To avoid squished figures and tables, split measurements so each group has fewer than 8.",
+    "To avoid squished figures and tables, split measurements so each group has 8 or fewer.",
     "Affected measurement groups:",
     stats::setNames(bullets, rep("*", length(bullets)))
   )

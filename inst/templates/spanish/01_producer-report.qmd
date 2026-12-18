@@ -138,7 +138,7 @@ producer <- list("sample_id", "crop", "county", "farm_name", "measurement") |>
   ))
 
 # In case of multiple farm names, grab first one
-producer$farm_name <- if (producer$farm_name > 1) producer$farm_name[[1]]
+producer$farm_name <- if (length(producer$farm_name) > 1) producer$farm_name[[1]]
 
 # Remove measurements that producer did not have tested
 results_long <- results_long |>
@@ -638,11 +638,7 @@ if (soils::has_complete_row(gis_df, c("latitude", "longitude"))) {
 
 ## Resultados del proyecto
 
-A continuación, se muestran tablas y gráficos para la textura, los indicadores
-de salud del suelo y las pruebas de fertilidad del suelo. Cada punto representa
-una muestra de este proyecto. Eche un vistazo para ver cómo se comparan sus
-campos con otros en el proyecto. Todas las muestras se colectaron de \[EDIT:
-SOIL DEPTH (e.g. 0 a 12 pulgadas)\].
+A continuación, se muestran tablas y gráficos para la textura, los indicadores de salud del suelo y las pruebas de fertilidad del suelo. Cada punto representa una muestra de este proyecto. Eche un vistazo para ver cómo se comparan sus campos con otros en el proyecto. Todas las muestras se colectaron de \[EDIT: SOIL DEPTH (e.g. 0 a 12 pulgadas)\].
 
 ```{r create-measurement-group-sections}
 #| output: asis

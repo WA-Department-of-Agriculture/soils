@@ -1,6 +1,10 @@
 # Prepare your data
 #
-# Work through this script BEFORE rendering reports.
+# To test your system setup, source this script without changes and then render
+# 01_producer-report.qmd to generate an example report.
+#
+# If the example report renders, begin working through this script BEFORE
+# updating report content and rendering reports.
 #
 # This will:
 # 1. Open the example data and data dictionary for your reference

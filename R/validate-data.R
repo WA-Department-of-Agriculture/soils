@@ -40,16 +40,15 @@ new_issue <- function(severity = c("error", "warning"), message) {
 
 #' Format validation issues for CLI or UI output
 #'
-#' Converts a list of validation issues into formatted output suitable
-#' for either console (`cli`) or Shiny UI contexts.
+#' Converts a list of validation issues into formatted output suitable for
+#' either console (`cli`) or Shiny UI contexts.
 #'
 #' @param issues List of issues created by `new_issue()`.
 #' @param output Character. One of `"cli"` (default) or `"ui"`.
 #'
 #' @returns
 #' \itemize{
-#'   \item `"cli"`: prints formatted messages; errors trigger `cli_abort()`,
-#'   warnings trigger `cli_warn()`. Returns invisibly.
+#'   \item `"cli"`: prints formatted messages with `cli_inform()`. Returns invisibly.
 #'   \item `"ui"`: returns the issue list with ANSI formatting removed.
 #' }
 #'

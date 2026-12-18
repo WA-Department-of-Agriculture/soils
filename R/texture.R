@@ -360,8 +360,7 @@ assign_texture_class <- function(df) {
 #'   validation issues are reported.
 #'
 #' @return A data frame with a `texture` column containing USDA soil texture
-#'   classes when sufficient data are available. Soil fraction columns may be
-#'   completed (if partially missing) and are rounded to whole numbers.
+#'   classes when sufficient data are available.
 #'
 #' @section Side Effects:
 #' When `validate = TRUE`, validation issues are formatted using
@@ -583,8 +582,6 @@ get_texture_group <- function(dictionary) {
 #'
 #' sync_dictionary_texture(data, dictionary)
 #'
-#' @export
-
 #' @export
 sync_dictionary_texture <- function(
   data,

@@ -3,12 +3,10 @@
 
 <!-- badges: start -->
 
-[![Project Status: WIP – Initial development is in progress, but there
-has not yet been a stable, usable release suitable for the
-public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![Project Status: Active – The project has reached a stable, usable
+state and is being actively
+developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/soils)](https://CRAN.R-project.org/package=soils)
 [![:name status
 badge](https://wa-department-of-agriculture.r-universe.dev/badges/:name)](https://wa-department-of-agriculture.r-universe.dev/)
 [![soils status
@@ -156,24 +154,32 @@ reports**](https://wa-department-of-agriculture.github.io/soils/articles/example
 To use your own data, customize the reports for your project, and render
 all reports, follow along with these tutorials:
 
-- [**Import
+- [**Prepare your
   data**](https://wa-department-of-agriculture.github.io/soils/articles/data.html)
 
 - [**Customize &
   write**](https://wa-department-of-agriculture.github.io/soils/articles/customize.html)
 
-- [**Render
+- [**Render your
   reports**](https://wa-department-of-agriculture.github.io/soils/articles/render.html)
 
 <iframe src="https://drive.google.com/file/d/1J4NpFpV2iv6f3S4PcS5Hw1jA3KPZgzIU/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 
-## Troubleshooting
+# Troubleshooting and Feedback
 
-As you edit the content, errors are bound to occur. Read [**tips and
-workflows for
-troubleshooting**](https://wa-department-of-agriculture.github.io/soils/articles/troubleshoot.html)
+Read [**tips and workflows for
+troubleshooting**](https://wa-department-of-agriculture.github.io/soils/articles/troubleshoot.html).
+
+If you have need help or would like to provide feedback, you may:
+
+- Open a [new
+  issue](https://github.com/WA-Department-of-Agriculture/soils/issues/new/choose)
+  on GitHub,
+- Submit an issue or feedback using this [Survey123
+  Form](https://arcg.is/1SivyS3), or
+- Email <jadey.ryan@agr.wa.gov> or <washi@agr.wa.gov>.
 
 # Acknowledgement and citation
 

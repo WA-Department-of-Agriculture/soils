@@ -2,7 +2,7 @@ Package: soils
 Title: Visualize and Report Soil Health Data
 Version: 1.0.1.9000
 Authors@R: c(
-    person("Jadey N", "Ryan", , "jryan@agr.wa.gov", role = c("cre", "aut"),
+    person("Jadey N", "Ryan", , "jadey.ryan@agr.wa.gov", role = c("cre", "aut"),
            comment = c(ORCID = "0009-0004-5998-4697")),
     person("Molly", "McIlquham", role = "aut",
            comment = c(ORCID = "0000-0002-0152-969X")),
@@ -44,10 +44,12 @@ Imports:
     leaflet,
     maptiles,
     officer,
+    openxlsx2,
     purrr,
     quarto,
     rstudioapi,
     sf,
+    stringr,
     tidyr,
     utils,
     usethis,
@@ -65,4 +67,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+Config/roxygen2/version: 8.1.1

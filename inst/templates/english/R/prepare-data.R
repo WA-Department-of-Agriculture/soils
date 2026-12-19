@@ -24,7 +24,7 @@
 
 # 2. Setup ---------------------------------------------------------------------
 
-# EDIT: Provide the path to your input data.
+# Provide the path to your input data.
 #
 # You can use ONE of the following formats:
 #
@@ -42,8 +42,9 @@
 #    Example:
 #    input_path <- c("data/data.csv", "data/data-dictionary.csv")
 
+# EDIT:
 input_path <- c(
-  "data/template.xlsx"
+  "data/template.xlsx" # This is the only line in this script you need to edit.
 )
 
 # Will the report be in "English" or "Spanish"?

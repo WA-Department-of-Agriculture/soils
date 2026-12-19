@@ -1,8 +1,8 @@
 ---
-title: "Import your data"
+title: "Prepare your data"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Import your data}
+  %\VignetteIndexEntry{Prepare your data}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,16 +14,9 @@ knitr::opts_chunk$set(
 )
 ```
 
-You can immediately install {soils}, create a new template project, and
-render example reports, as demonstrated in the last two tutorials.
-However, you will need to customize and edit the content to fit your
-project, shown in the next three tutorials: [**Customize &
-write**](customize.html), [**Render reports**](render.html), and
-[**Troubleshoot**](troubleshoot.html).
+You can immediately install {soils}, create a new template project, and render example reports, as demonstrated in the last two tutorials. However, you will need to customize and edit the content to fit your project, shown in the next three tutorials: [**Customize & write**](customize.html), [**Render your reports**](render.html), and [**Troubleshoot**](troubleshoot.html).
 
-This tutorial covers requirements for the data and data dictionary, and
-then describes the steps in the `prepare-data.R` script, which reads,
-validates, and processes your data **before** you render any reports.
+This tutorial covers requirements for the data and data dictionary, and then describes the steps in the `prepare-data.R` script, which reads, validates, and processes your data **before** you render any reports.
 
 ## Example data and data dictionary
 
@@ -31,8 +24,7 @@ Load the package and call the dataframes by name as shown below.
 
 <details open>
 
-<summary><strong>Load {soils} and see first five rows of each
-dataframe</strong></summary>
+<summary><strong>Load {soils} and see first five rows of each dataframe</strong></summary>
 
 ```{r example-data}
 library(soils)
@@ -44,8 +36,7 @@ head(data_dictionary, 5) |> knitr::kable()
 
 ### Data template {#data-template}
 
-Your data must contain the required columns below, and each soil
-measurement must be in its own column, as shown in `washi_data`.
+Your data must contain the required columns below, and each soil measurement must be in its own column, as shown in `washi_data`.
 
 <details>
 
@@ -57,84 +48,50 @@ dplyr::glimpse(washi_data)
 
 </details>
 
-Your data **must have the required columns below**. However, only the
-columns in **bold** are required to have values. Put another way, your
-data must have these column names, even if every row is blank.
-Otherwise, your data will fail the [gate check](#gate-check). Required
-values, uniqueness, and data types are then checked by the [error
-checks](#error-checks).
+Your data **must have the required columns below**. However, only the columns in **bold** are required to have values. Put another way, your data must have these column names, even if every row is blank. Otherwise, your data will fail the [gate check](#gate-check). Required values, uniqueness, and data types are then checked by the [error checks](#error-checks).
 
 #### Metadata columns (columns A–I: `year` through `longitude`)
 
--   **`year <int>`** is used to select samples to be included in the
-    report.
+- **`year <int>`** is used to select samples to be included in the report.
 
--   **`sample_id <chr>`** must be unique throughout the dataset.
+- **`sample_id <chr>`** must be unique throughout the dataset.
 
--   `farm_name <chr>` is included at the top of the report. If blank, it
-    is replaced with "Farm `producer_id`".
+- `farm_name <chr>` is included at the top of the report. If blank, it is replaced with "Farm `producer_id`".
 
--   **`producer_id <chr>`** is used to select samples to be included in
-    the report.
+- **`producer_id <chr>`** is used to select samples to be included in the report.
 
--   **`field_id <chr>`** must be unique for each combination of `year`
-    and `producer_id` (e.g., Producer A cannot have two "Field 01"
-    entries in 2023).
+- **`field_id <chr>`** must be unique for each combination of `year` and `producer_id` (e.g., Producer A cannot have two "Field 01" entries in 2023).
 
--   `county <chr>` is used to group and summarize samples from the same
-    county as the producer. Can be blank.
+- `county <chr>` is used to group and summarize samples from the same county as the producer. Can be blank.
 
--   `crop <chr>` is used to group and summarize samples from the same
-    crop as the producer. Can be blank.
+- `crop <chr>` is used to group and summarize samples from the same crop as the producer. Can be blank.
 
--   `longitude <numeric>` and `latitude <numeric>` are used to map the
-    producer's sampled fields. Coordinates must be in decimal degrees
-    using WGS 84 (aka EPSG:4326). If both are blank, the map will not be
-    included. If you provide coordinates, they must be:
+- `longitude <numeric>` and `latitude <numeric>` are used to map the producer's sampled fields. Coordinates must be in decimal degrees using WGS 84 (aka EPSG:4326). If both are blank, the map will not be included. If you provide coordinates, they must be:
 
-    -   Within range: `latitude` between -90 and 90, `longitude` between
-        -180 and 180.
-    -   Complete pairs: a sample cannot have a latitude without a
-        longitude, or vice versa.
+  - Within range: `latitude` between -90 and 90, `longitude` between -180 and 180.
+  - Complete pairs: a sample cannot have a latitude without a longitude, or vice versa.
 
 #### Measurement results (columns J–AO: `texture` through `na_mg_kg`)
 
--   All measurement columns **except `texture`** must be numeric.
-    Non-numeric values (e.g., `ND`, `<1`) will trigger a
-    [warning](#warning-checks), be coerced to `NA`, and may be omitted
-    from summaries, tables, and plots.
+- All measurement columns **except `texture`** must be numeric. Non-numeric values (e.g., `ND`, `<1`) will trigger a [warning](#warning-checks), be coerced to `NA`, and may be omitted from summaries, tables, and plots.
 
--   `texture <chr>` is used in the "physical" measurement group table.
-    It is optional if you provide soil texture fractions (see below),
-    because {soils} [classifies the texture for you](#texture). The
-    texture triangle plot is created from the percentage sand, silt, and
-    clay measurement results, not from this column.
+- `texture <chr>` is used in the "physical" measurement group table. It is optional if you provide soil texture fractions (see below), because {soils} [classifies the texture for you](#texture). The texture triangle plot is created from the percentage sand, silt, and clay measurement results, not from this column.
 
--   `sand_percent <numeric>`, `silt_percent <numeric>`, and
-    `clay_percent <numeric>` are the soil particle-size fractions used
-    to classify texture and to make the texture triangle. Provide **at
-    least two** of the three for each sample. See [Texture
-    fractions](#texture) for the rules.
+- `sand_percent <numeric>`, `silt_percent <numeric>`, and `clay_percent <numeric>` are the soil particle-size fractions used to classify texture and to make the texture triangle. Provide **at least two** of the three for each sample. See [Texture fractions](#texture) for the rules.
 
--   Delete any columns for measurements not analyzed in your project.
+- Delete any columns for measurements not analyzed in your project.
 
--   Add columns for any additional measurements you wish to include.
+- Add columns for any additional measurements you wish to include.
 
-**Important:** Measurement column names in the `data` must match exactly
-match the `column_name` values in the `data_dictionary`. Update
-`data_dictionary` after adding or removing measurements.
+**Important:** Measurement column names in the `data` must match exactly match the `column_name` values in the `data_dictionary`. Update `data_dictionary` after adding or removing measurements.
 
 ### Data dictionary template
 
-The data dictionary is used to group and order soil measurements, and to
-nicely format labels in tables and plots. The example `data_dictionary`
-contains [UTF-8](https://www.unicode.org/faq/utf_bom.html) encoded
-superscripts, subscripts, and special characters.
+The data dictionary is used to group and order soil measurements, and to nicely format labels in tables and plots. The example `data_dictionary` contains [UTF-8](https://www.unicode.org/faq/utf_bom.html) encoded superscripts, subscripts, and special characters.
 
 <details>
 
-<summary><strong>Glimpse at the example data
-dictionary</strong></summary>
+<summary><strong>Glimpse at the example data dictionary</strong></summary>
 
 ```{r glimpse-dictionary}
 dplyr::glimpse(data_dictionary)
@@ -142,120 +99,66 @@ dplyr::glimpse(data_dictionary)
 
 </details>
 
-Your data dictionary **must have the required columns below** for every
-soil measurement included in your data.
+Your data dictionary **must have the required columns below** for every soil measurement included in your data.
 
--   **`measurement_group <chr>`** determines how the soil measurements
-    are grouped. The order in which these groups appear in the report is
-    determined by the order they are listed within the data dictionary.
-    Keep each group to **8 measurements or fewer**; larger groups result
-    in squished figures and tables and trigger a
-    [warning](#warning-checks).
+- **`measurement_group <chr>`** determines how the soil measurements are grouped. The order in which these groups appear in the report is determined by the order they are listed within the data dictionary. Keep each group to **8 measurements or fewer**; larger groups result in squished figures and tables and trigger a [warning](#warning-checks).
 
--   **`column_name <chr>`** is used to join the dictionary with your
-    data. Must exactly match the column names of the soil measurements
-    in your dataset. The order in which these measurements appear within
-    their `measurement_group` is determined by the order they are listed
-    within the data dictionary.
+- **`column_name <chr>`** is used to join the dictionary with your data. Must exactly match the column names of the soil measurements in your dataset. The order in which these measurements appear within their `measurement_group` is determined by the order they are listed within the data dictionary.
 
--   **`abbr <chr>`** and **`unit <chr>`** are how soil measurements are
-    labeled in tables with the abbreviation as the column header and
-    unit as a secondary spanning header.
+- **`abbr <chr>`** and **`unit <chr>`** are how soil measurements are labeled in tables with the abbreviation as the column header and unit as a secondary spanning header.
 
-The `texture`, `sand_percent`, `silt_percent`, and `clay_percent` rows
-are optional in the dictionary. If those columns are in your data but
-not in your dictionary, `process_data()` adds them to the dictionary for
-you, in the same measurement group as any texture rows you already have
-(or the first group if you have none). If you want to control where they
-appear in the report, add the rows yourself in the order and group them
-how you want.
+The `texture`, `sand_percent`, `silt_percent`, and `clay_percent` rows are optional in the dictionary. If those columns are in your data but not in your dictionary, `process_data()` adds them to the dictionary for you, in the same measurement group as any texture rows you already have (or the first group if you have none). If you want to control where they appear in the report, add the rows yourself in the order and group them how you want.
 
-If you save your dictionary as a `.csv`, make sure it is encoded as
-UTF-8 so that special characters display correctly. In MS Excel, save it
-as `CSV UTF-8 (Comma delimited) (*.csv)`. Excel `.xlsx` files do not
-need this step.
+If you save your dictionary as a `.csv`, make sure it is encoded as UTF-8 so that special characters display correctly. In MS Excel, save it as `CSV UTF-8 (Comma delimited) (*.csv)`. Excel `.xlsx` files do not need this step.
 
 ![](../man/figures/utf-8.png)
 
 ## Prepare your data
 
-Getting your data and dictionary in the proper format to render the
-report without errors will likely be the most difficult part of making
-{soils} work for your project. {soils} includes a validation workflow
-that checks your files up front and reports **every** problem it finds
-at once, rather than stopping at the first failure. That way you can fix
-everything in your spreadsheet in one pass.
+Getting your data and dictionary in the proper format to render the report without errors will likely be the most difficult part of making {soils} work for your project. {soils} includes a validation workflow that checks your files up front and reports **every** problem it finds at once, rather than stopping at the first failure. That way you can fix everything in your spreadsheet in one pass.
 
-Work through the `prepare-data.R` script in your project **before**
-rendering reports. It has the following steps:
+Work through the `prepare-data.R` script in your project **before** rendering reports. It has the following steps:
 
-+--------------+------------------------+-----------------------------------+
-| Step         | Function               | What it does                      |
-+==============+========================+===================================+
-| 1\. Download | `fs::file_show(        | Opens the template spreadsheet    |
-| example data | "data/template.xlsx")` | for you to replace the example    |
-|              |                        | data and update the dictionary.   |
-+--------------+------------------------+-----------------------------------+
-| 2\. Setup    | `input_path <- c("     | Sets the path to your             |
-|              |  data/template.xlsx")` | spreadsheet.                      |
-|              |                        |                                   |
-|              |                        | **This is the only line you need  |
-|              |                        | to edit in this script.**         |
-+--------------+------------------------+-----------------------------------+
-| 3\. Read     | `read_soils_input()`   | Reads your Excel or csv file(s)   |
-| data         |                        | into a list containing the data   |
-|              |                        | and the data dictionary. Reports  |
-|              |                        | any problems reading the files.   |
-+--------------+------------------------+-----------------------------------+
-| 4\. Gate     | `ch                    | Blocking checks on the basic      |
-| check        | eck_input_structure()` | structure of the data and         |
-|              |                        | dictionary.                       |
-+--------------+------------------------+-----------------------------------+
-| 5\.          | `run_all_checks()`     | Independent checks of the         |
-| Validation   |                        | contents of your data and         |
-|              |                        | dictionary. Produces errors and   |
-|              |                        | warnings.                         |
-+--------------+------------------------+-----------------------------------+
-| 6\. Process  | `process_data()`       | Converts and organizes the        |
-| data         |                        | validated data for reporting.     |
-+--------------+------------------------+-----------------------------------+
-| 7\. Save     | `saveRDS()`,           | Saves the processed data to       |
-| data         | `                      | `data/data-processed.rds`, which  |
-|              | writexl::write_xlsx()` | is read by the report template,   |
-|              |                        | and `data/data-processed.xlsx`,   |
-|              |                        | which you can open to inspect.    |
-+--------------+------------------------+-----------------------------------+
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Step                      | Function                                 | What it does                                                                                                                                                |
++===========================+==========================================+=============================================================================================================================================================+
+| 1\. Download example data | `fs::file_show("data/template.xlsx")`    | Opens the template spreadsheet for you to replace the example data and update the dictionary.                                                               |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 2\. Setup                 | `input_path <- c(" data/template.xlsx")` | Sets the path to your spreadsheet.                                                                                                                          |
+|                           |                                          |                                                                                                                                                             |
+|                           |                                          | **This is the only line you need to edit in this script.**                                                                                                  |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3\. Read data             | `read_soils_input()`                     | Reads your Excel or csv file(s) into a list containing the data and the data dictionary. Reports any problems reading the files.                            |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 4\. Gate check            | `check_input_structure()`                | Blocking checks on the basic structure of the data and dictionary.                                                                                          |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 5\. Validation            | `run_all_checks()`                       | Independent checks of the contents of your data and dictionary. Produces errors and warnings.                                                               |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 6\. Process data          | `process_data()`                         | Converts and organizes the validated data for reporting.                                                                                                    |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 7\. Save data             | `saveRDS()`, `writexl::write_xlsx()`     | Saves the processed data to `data/data-processed.rds`, which is read by the report template, and `data/data-processed.xlsx`, which you can open to inspect. |
++---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
-If a step fails, the script stops with a message telling you which step
-to fix. After correcting your file, rerun the script from step 3.
+If a step fails, the script stops with a message telling you which step to fix. After correcting your file, rerun the script from step 3.
 
 ### Severity of issues
 
-Each validation step returns a list containing your `data`, your
-`data_dict`, a list of `issues`, and a `passed` flag. `format_issues()`
-prints the issues in a readable form.
+Each validation step returns a list containing your `data`, your `data_dict`, a list of `issues`, and a `passed` flag. `format_issues()` prints the issues in a readable form.
 
 | Severity | Meaning                    | Blocks processing? |
 |----------|----------------------------|--------------------|
 | Error    | Must be fixed to continue. | Yes                |
 | Warning  | Review recommended.        | No                 |
 
-Validation passes when there are **no errors**. Warnings never cause
-validation to fail, but read them carefully: they often point to typos
-or data that will be changed silently.
+Validation passes when there are **no errors**. Warnings never cause validation to fail, but read them carefully: they often point to typos or data that will be changed silently.
 
 ### Review the issues file
 
-When validation finds any errors or warnings, the script prints them to
-the console and also saves an Excel file named
-`soil-data-issues_<date>.xlsx` in your project folder. It highlights the
-errors and warnings so you can work through them alongside your data.
+When validation finds any errors or warnings, the script prints them to the console and also saves an Excel file named `soil-data-issues_<date>.xlsx` in your {soils} project `data` folder. It highlights the errors and warnings so you can work through them alongside your data.
 
 ### See the workflow in action
 
-To demonstrate the workflow, the examples below run the same functions
-as `prepare-data.R` on the built-in example data. They skip the reading
-step by creating the input list directly:
+To demonstrate the workflow, the examples below run the same functions as `prepare-data.R` on the built-in example data. They skip the reading step by creating the input list directly:
 
 ```{r demo-input}
 input <- list(
@@ -281,13 +184,10 @@ checked$passed
 
 The gate check is run on both the data and the dictionary. It fails if:
 
--   the input is not a named list with `data` and `data_dict`, or either
-    is not a dataframe,
--   there are **duplicate column headers**,
--   any **required columns** are missing (see [Data
-    template](#data-template) and [Dictionary
-    template](#dictionary-template)), or
--   there are headers but **no rows**.
+- the input is not a named list with `data` and `data_dict`, or either is not a dataframe,
+- there are **duplicate column headers**,
+- any **required columns** are missing (see [Data template](#data-template) and [Dictionary template](#dictionary-template)), or
+- there are headers but **no rows**.
 
 For example, remove the required `producer_id` column from the data:
 
@@ -300,50 +200,27 @@ format_issues(gate$issues)
 gate$passed
 ```
 
-Because `passed` is `FALSE`, the script stops here, and the independent
-checks are not run. Add the missing column back (even if every value is
-blank) and rerun the script.
+Because `passed` is `FALSE`, the script stops here, and the independent checks are not run. Add the missing column back (even if every value is blank) and rerun the script.
 
 ### Error checks {#error-checks}
 
-Errors must be fixed before your data can be processed.
-`run_all_checks()` reports all of the following in a single pass:
+Errors must be fixed before your data can be processed. `run_all_checks()` reports all of the following in a single pass:
 
-+---------------+--------------------------------+-------------------+
-| Check         | What it flags                  | How to fix        |
-+===============+================================+===================+
-| Missing       | Blank cells in required        | Fill in the       |
-| values        | columns that cannot be blank   | missing values.   |
-|               | (the **bold** columns in [Data |                   |
-|               | template](#data-template)).    |                   |
-+---------------+--------------------------------+-------------------+
-| Duplicates    | Repeated values where values   | Make the          |
-|               | must be unique, such as        | identifiers       |
-|               | `sample_id`, or `field_id`     | unique.           |
-|               | within a `producer_id`.        |                   |
-+---------------+--------------------------------+-------------------+
-| Data types    | A column whose type doesn't    | Correct the       |
-|               | match what is expected, such   | values (e.g.,     |
-|               | as text in a numeric column.   | remove stray      |
-|               |                                | text) so the      |
-|               |                                | column has one    |
-|               |                                | type.             |
-+---------------+--------------------------------+-------------------+
-| Additional    | No measurement columns beyond  | Add at least one  |
-| columns       | the required columns.          | soil measurement  |
-|               |                                | column.           |
-+---------------+--------------------------------+-------------------+
-| Coordinates   | Missing `latitude`/`longitude` | Correct or blank  |
-|               | columns, values outside the    | out both values.  |
-|               | valid range, or only one of    |                   |
-|               | the pair provided.             |                   |
-+---------------+--------------------------------+-------------------+
-| Texture       | Sand, silt, or clay values     | Correct the       |
-| fractions     | outside 0-100, or three        | measurements. See |
-|               | fractions that don't sum to    | [Texture fr       |
-|               | 100 (plus or minus 1).         | ac                |
-|               |                                | tions](#texture). |
-+---------------+--------------------------------+-------------------+
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Check              | What it flags                                                                                                   | How to fix                                                               |
++====================+=================================================================================================================+==========================================================================+
+| Missing values     | Blank cells in required columns that cannot be blank (the **bold** columns in [Data template](#data-template)). | Fill in the missing values.                                              |
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Duplicates         | Repeated values where values must be unique, such as `sample_id`, or `field_id` within a `producer_id`.         | Make the identifiers unique.                                             |
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Data types         | A column whose type doesn't match what is expected, such as text in a numeric column.                           | Correct the values (e.g., remove stray text) so the column has one type. |
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Additional columns | No measurement columns beyond the required columns.                                                             | Add at least one soil measurement column.                                |
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Coordinates        | Missing `latitude`/`longitude` columns, values outside the valid range, or only one of the pair provided.       | Correct or blank out both values.                                        |
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
+| Texture fractions  | Sand, silt, or clay values outside 0-100, or three fractions that don't sum to 100 (plus or minus 1).           | Correct the measurements. See [Texture fr ac tions](#texture).           |
++--------------------+-----------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------+
 
 For example, duplicate a `sample_id` and enter an invalid latitude:
 
@@ -361,44 +238,21 @@ checked_bad$passed
 
 Warnings don't prevent processing, but they are worth reviewing.
 
-+---------------+---------------------------------+-----------------+
-| Check         | What it flags                   | What to do      |
-+===============+=================================+=================+
-| Columns not   | A measurement column in your    | Add it to the   |
-| in the        | data that has no row in the     | dictionary, or  |
-| dictionary    | dictionary.                     | remove it from  |
-|               |                                 | your data.      |
-+---------------+---------------------------------+-----------------+
-| Dictionary    | A `column_name` in the          | Remove the      |
-| entries not   | dictionary that has no matching | dictionary row, |
-| in the data   | column in your data.            | or check for a  |
-|               |                                 | typo in the     |
-|               |                                 | column name.    |
-+---------------+---------------------------------+-----------------+
-| Non-numeric   | Values in measurement columns   | These values    |
-| values        | that cannot be converted to     | will be         |
-|               | numbers (e.g., `ND` or `<1`).   | converted to    |
-|               | The `texture` column is         | `NA`. Replace   |
-|               | skipped.                        | them if you     |
-|               |                                 | want a number   |
-|               |                                 | to be used.     |
-+---------------+---------------------------------+-----------------+
-| Large         | A `measurement_group`           | Split the group |
-| measurement   | containing more than 8          | so each has 8   |
-| groups        | measurements.                   | or fewer        |
-|               |                                 | measurements.   |
-+---------------+---------------------------------+-----------------+
-| Texture       | Fewer than two fraction         | See [Texture    |
-| fractions     | columns, non-numeric fraction   | frac            |
-|               | columns, samples with too few   | ti              |
-|               | fractions to classify, or       | ons](#texture). |
-|               | samples with one missing        |                 |
-|               | fraction.                       |                 |
-+---------------+---------------------------------+-----------------+
++------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Check                              | What it flags                                                                                                                                    | What to do                                                                            |
++====================================+==================================================================================================================================================+=======================================================================================+
+| Columns not in the dictionary      | A measurement column in your data that has no row in the dictionary.                                                                             | Add it to the dictionary, or remove it from your data.                                |
++------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Dictionary entries not in the data | A `column_name` in the dictionary that has no matching column in your data.                                                                      | Remove the dictionary row, or check for a typo in the column name.                    |
++------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Non-numeric values                 | Values in measurement columns that cannot be converted to numbers (e.g., `ND` or `<1`). The `texture` column is skipped.                         | These values will be converted to `NA`. Replace them if you want a number to be used. |
++------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Large measurement groups           | A `measurement_group` containing more than 8 measurements.                                                                                       | Split the group so each has 8 or fewer measurements.                                  |
++------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Texture fractions                  | Fewer than two fraction columns, non-numeric fraction columns, samples with too few fractions to classify, or samples with one missing fraction. | See [Texture frac ti ons](#texture).                                                  |
++------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
 
-For example, add a `tillage` column to the data without documenting it
-in the dictionary, remove `cec_meq_100g` from the data but leave it in
-the dictionary, and enter a non-numeric value in `ph`:
+For example, add a `tillage` column to the data without documenting it in the dictionary, remove `cec_meq_100g` from the data but leave it in the dictionary, and enter a non-numeric value in `ph`:
 
 ```{r demo-warnings}
 warn_input <- input
@@ -412,56 +266,36 @@ format_issues(checked_warn$issues)
 checked_warn$passed
 ```
 
-Here `passed` is still `TRUE` because there are no errors. Each warning
-is worth a look:
+Here `passed` is still `TRUE` because there are no errors. Each warning is worth a look:
 
--   `tillage` is not in the dictionary. If you want to report it, add it
-    to the dictionary; otherwise remove it from your data.
-    <!-- TODO: confirm how undocumented columns are treated downstream (process_data() pivots only the dictionary's column_name values, so they are likely left out of results_long). -->
--   `cec_meq_100g` is in the dictionary but not in the data. Either add
-    the column back or delete the dictionary row.
--   The `<1` in `total_c_percent` will be converted to `NA`.
+- `tillage` is not in the dictionary. If you want to report it, add it to the dictionary; otherwise remove it from your data. <!-- TODO: confirm how undocumented columns are treated downstream (process_data() pivots only the dictionary's column_name values, so they are likely left out of results_long). -->
+- `cec_meq_100g` is in the dictionary but not in the data. Either add the column back or delete the dictionary row.
+- The `<1` in `total_c_percent` will be converted to `NA`.
 
-> **Note:** Previously, a mismatch between the data and dictionary would
-> stop the report from rendering with an error. Now these mismatches are
-> warnings, so processing can continue even when columns are
-> undocumented. Read the warnings so that you don't accidentally leave
-> something out of your report.
+> **Note:** Previously, a mismatch between the data and dictionary would stop the report from rendering with an error. Now these mismatches are warnings, so processing can continue even when columns are undocumented. Read the warnings so that you don't accidentally leave something out of your report.
 
 ### Texture fractions {#texture}
 
-{soils} validates your sand, silt, and clay percentages and uses them to
-classify each sample into a [USDA soil texture
-class](https://www.nrcs.usda.gov/resources/education-and-teaching-materials/soil-texture-calculator).
-This means you don't need to look up texture classes yourself.
-Validation needs a `sample_id` column and at least two of
-`sand_percent`, `silt_percent`, and `clay_percent`.
+{soils} validates your sand, silt, and clay percentages and uses them to classify each sample into a [USDA soil texture class](https://www.nrcs.usda.gov/resources/education-and-teaching-materials/soil-texture-calculator). This means you don't need to look up texture classes yourself. Validation needs a `sample_id` column and at least two of `sand_percent`, `silt_percent`, and `clay_percent`.
 
 **Errors** (must fix):
 
--   Any fraction is below 0 or above 100.
--   All three fractions are provided but don't sum to 100 (±1, so 99 to
-    101).
--   Only two fraction columns are in the data, and they sum to more than
-    100. 
+- Any fraction is below 0 or above 100.
+- All three fractions are provided but don't sum to 100 (±1, so 99 to 101).
+- Only two fraction columns are in the data, and they sum to more than
+  100. 
 
 **Warnings** (review):
 
--   Fewer than two of the three fraction columns are in your data, so
-    texture validation can't run.
--   A fraction column contains non-numeric values.
--   A sample has exactly one missing fraction. It will be calculated as
-    100 minus the sum of the other two.
--   A sample has fewer than two fractions and no `texture` value, so it
-    can't be classified. It stays in the data with a blank texture.
+- Fewer than two of the three fraction columns are in your data, so texture validation can't run.
+- A fraction column contains non-numeric values.
+- A sample has exactly one missing fraction. It will be calculated as 100 minus the sum of the other two.
+- A sample has fewer than two fractions and no `texture` value, so it can't be classified. It stays in the data with a blank texture.
 
 How the classification treats your values:
 
--   When a sample has at least two fractions, the texture class is
-    **calculated from the fractions**, even if you entered a value in
-    `texture`.
--   A `texture` value you entered is kept only for samples that don't
-    have enough fractions to classify.
+- When a sample has at least two fractions, the texture class is **calculated from the fractions**, even if you entered a value in `texture`.
+- A `texture` value you entered is kept only for samples that don't have enough fractions to classify.
 
 For example, remove one sand value and enter a clay value over 100:
 
@@ -475,28 +309,20 @@ format_issues(checked_tex$issues)
 checked_tex$passed
 ```
 
-The missing sand value is a warning, since it can be calculated from
-silt and clay. The clay value over 100 is an error that must be fixed.
+The missing sand value is a warning, since it can be calculated from silt and clay. The clay value over 100 is an error that must be fixed.
 
 ### Process the data
 
-Once validation passes, `process_data()` prepares the data for the
-report. It:
+Once validation passes, `process_data()` prepares the data for the report. It:
 
--   converts `sample_id` and `field_id` to character,
--   converts the measurement columns to numeric,
--   completes a single missing sand, silt, or clay fraction and
-    [classifies soil texture](#texture),
--   adds `texture`, `sand_percent`, `silt_percent`, and `clay_percent`
-    rows to the data dictionary if they are in your data but not in your
-    dictionary,
--   creates formatted labels and sets the order of measurement groups
-    and measurements from the order in your data dictionary, and
--   pivots the measurements into tidy long format joined with the data
-    dictionary.
+- converts `sample_id` and `field_id` to character,
+- converts the measurement columns to numeric,
+- completes a single missing sand, silt, or clay fraction and [classifies soil texture](#texture),
+- adds `texture`, `sand_percent`, `silt_percent`, and `clay_percent` rows to the data dictionary if they are in your data but not in your dictionary,
+- creates formatted labels and sets the order of measurement groups and measurements from the order in your data dictionary, and
+- pivots the measurements into tidy long format joined with the data dictionary.
 
-`process_data()` will not run unless validation passed, and it takes the
-`language` of your report (`"English"` or `"Spanish"`).
+`process_data()` will not run unless validation passed, and it takes the `language` of your report (`"English"` or `"Spanish"`).
 
 ```{r demo-process}
 processed <- process_data(checked, language = "English")
@@ -505,18 +331,11 @@ names(processed)
 dplyr::glimpse(processed$results_long)
 ```
 
-It returns a list with three elements: `results_wide`, `results_long`,
-and `data_dict`. The script saves this list as
-`data/data-processed.rds`, which the report template loads. It also
-saves a copy as `data/data-processed.xlsx` so you can check what will go
-into the report.
+It returns a list with three elements: `results_wide`, `results_long`, and `data_dict`. The script saves this list as `data/data-processed.rds`, which the report template loads. It also saves a copy as `data/data-processed.xlsx` so you can check what will go into the report.
 
 ## Your report
 
-The report template, `01_producer-report.qmd`, no longer reads or
-validates your original files. It loads the processed data saved by
-`prepare-data.R`, so **run `prepare-data.R` before rendering**, and
-rerun it any time your data or dictionary changes.
+The report template, `01_producer-report.qmd`, no longer reads or validates your original files. It loads the processed data saved by `prepare-data.R`, so **run `prepare-data.R` before rendering**, and rerun it any time your data or dictionary changes.
 
 ```{r qmd-load-data, eval = FALSE}
 # Create data-processed.rds in prepare-data.R.
@@ -526,8 +345,7 @@ results_long <- input$results_long
 dictionary <- input$data_dict
 ```
 
-The only data-related edit in the report is in the YAML header. Choose a
-`producer_id` and `year` combination that exists in your dataset:
+The only data-related edit in the report is in the YAML header. Choose a `producer_id` and `year` combination that exists in your dataset:
 
 ``` yaml
 # EDIT: Choose a valid producer_id/year combo that exists in your dataset.
@@ -536,14 +354,8 @@ params:
   year: 2024
 ```
 
-If the combination doesn't exist in your data, the render stops and asks
-you to update `params`.
+If the combination doesn't exist in your data, the render stops and asks you to update `params`.
 
-Code you will need to change in the template is marked with the text
-"`EDIT:`". Find all edit markers in the RStudio project with `Ctrl` +
-`Shift` + `F` to open the `Find in Files` wizard. The remaining edits
-(logo, project name, subtitle, fonts, colors, and soil sampling depth)
-are covered in the [**Customize & write**](customize.html) tutorial.
+Code you will need to change in the template is marked with the text "`EDIT:`". Find all edit markers in the RStudio project with `Ctrl` + `Shift` + `F` to open the `Find in Files` wizard. The remaining edits (logo, project name, subtitle, fonts, colors, and soil sampling depth) are covered in the [**Customize & write**](customize.html) tutorial.
 
-**See the [troubleshooting article](troubleshoot.html) for more help on
-debugging errors.**
+**See the [troubleshooting article](troubleshoot.html) for more help on debugging errors.**

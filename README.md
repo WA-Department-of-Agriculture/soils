@@ -148,13 +148,13 @@ reports**](https://wa-department-of-agriculture.github.io/soils/articles/example
 To use your own data, customize the reports for your project, and render
 all reports, follow along with these tutorials:
 
-- [**Import
+- [**Prepare your
   data**](https://wa-department-of-agriculture.github.io/soils/articles/data.html)
 
 - [**Customize &
   write**](https://wa-department-of-agriculture.github.io/soils/articles/customize.html)
 
-- [**Render
+- [**Render your
   reports**](https://wa-department-of-agriculture.github.io/soils/articles/render.html)
 
 [render-reports.webm](https://github.com/WA-Department-of-Agriculture/soils/assets/95007373/b796f674-ed90-4d57-bed3-85b58c399c8f)

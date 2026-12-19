@@ -40,7 +40,7 @@ navbar:
         href: articles/project.html
       - text: "Render the example reports"
         href: articles/render-example.html
-      - text: "Import your data"
+      - text: "Prepare your data"
         href: articles/data.html
       - text: "Customize & write"
         href: articles/customize.html

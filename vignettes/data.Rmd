@@ -119,25 +119,25 @@ Getting your data and dictionary in the proper format to render the report witho
 
 Work through the `prepare-data.R` script in your project **before** rendering reports. It has the following steps:
 
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Step                      | Function                                 | What it does                                                                                                                                                |
-+===========================+==========================================+=============================================================================================================================================================+
-| 1\. Download example data | `fs::file_show("data/template.xlsx")`    | Opens the template spreadsheet for you to replace the example data and update the dictionary.                                                               |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 2\. Setup                 | `input_path <- c(" data/template.xlsx")` | Sets the path to your spreadsheet.                                                                                                                          |
-|                           |                                          |                                                                                                                                                             |
-|                           |                                          | **This is the only line you need to edit in this script.**                                                                                                  |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 3\. Read data             | `read_soils_input()`                     | Reads your Excel or csv file(s) into a list containing the data and the data dictionary. Reports any problems reading the files.                            |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 4\. Gate check            | `check_input_structure()`                | Blocking checks on the basic structure of the data and dictionary.                                                                                          |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 5\. Validation            | `run_all_checks()`                       | Independent checks of the contents of your data and dictionary. Produces errors and warnings.                                                               |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 6\. Process data          | `process_data()`                         | Converts and organizes the validated data for reporting.                                                                                                    |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 7\. Save data             | `saveRDS()`, `writexl::write_xlsx()`     | Saves the processed data to `data/data-processed.rds`, which is read by the report template, and `data/data-processed.xlsx`, which you can open to inspect. |
-+---------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Step                      | Function                                | What it does                                                                                                                                                |
++===========================+=========================================+=============================================================================================================================================================+
+| 1\. Download example data | `fs::file_show("data/template.xlsx")`   | Opens the template spreadsheet for you to replace the example data and update the dictionary.                                                               |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 2\. Setup                 | `input_path <- c("data/template.xlsx")` | Sets the path to your spreadsheet.                                                                                                                          |
+|                           |                                         |                                                                                                                                                             |
+|                           |                                         | **This is the only line you need to edit in this script.**                                                                                                  |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3\. Read data             | `read_soils_input()`                    | Reads your Excel or csv file(s) into a list containing the data and the data dictionary. Reports any problems reading the files.                            |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 4\. Gate check            | `check_input_structure()`               | Blocking checks on the basic structure of the data and dictionary.                                                                                          |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 5\. Validation            | `run_all_checks()`                      | Independent checks of the contents of your data and dictionary. Produces errors and warnings.                                                               |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 6\. Process data          | `process_data()`                        | Converts and organizes the validated data for reporting.                                                                                                    |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 7\. Save data             | `saveRDS()`, `writexl::write_xlsx()`    | Saves the processed data to `data/data-processed.rds`, which is read by the report template, and `data/data-processed.xlsx`, which you can open to inspect. |
++---------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 If a step fails, the script stops with a message telling you which step to fix. After correcting your file, rerun the script from step 3.
 
@@ -155,6 +155,12 @@ Validation passes when there are **no errors**. Warnings never cause validation 
 ### Review the issues file
 
 When validation finds any errors or warnings, the script prints them to the console and also saves an Excel file named `soil-data-issues_<date>.xlsx` in your {soils} project `data` folder. It highlights the errors and warnings so you can work through them alongside your data.
+
+![](../man/figures/issues-data.png){fig-alt="“Data” sheet of validation spreadsheet with conditional formatting. Cells with errors (red) and warnings (yellow) are highlighted directly in the user’s data to guide iterative correction."}
+
+The spreadsheet also includes an "Issues" sheet with a table describing the severity and the issue.
+
+![](../man/figures/issues-log.png){fig-alt="“Issues” sheet of validation spreadsheet. Each validation message is listed with its severity (e.g., error or warning) and affected samples, color-coded to match the conditional formatting in the “Data” sheet. Errors must be corrected before proceeding to data processing, whereas warnings are recommended for review." width="671"}
 
 ### See the workflow in action
 

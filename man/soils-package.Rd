@@ -20,10 +20,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Jadey N Ryan \email{jryan@agr.wa.gov} (\href{https://orcid.org/0009-0004-5998-4697}{ORCID})
+\strong{Maintainer}: Jadey N Ryan \email{jadey.ryan@agr.wa.gov} (\href{https://orcid.org/0009-0004-5998-4697}{ORCID})
 
 Authors:
 \itemize{
+  \item Jadey N Ryan \email{jadey.ryan@agr.wa.gov} (\href{https://orcid.org/0009-0004-5998-4697}{ORCID})
   \item Molly McIlquham (\href{https://orcid.org/0000-0002-0152-969X}{ORCID})
   \item Kwabena A Sarpong
   \item Leslie M Michel

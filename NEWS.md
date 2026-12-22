@@ -1,4 +1,4 @@
-# soils (development version)
+# soils 1.1.0
 
 - Remove `field_name` as a required column and adjust templates, example data, and vignettes.
 

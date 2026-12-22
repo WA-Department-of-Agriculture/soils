@@ -14,40 +14,61 @@ knitr::opts_chunk$set(
 )
 ```
 
-**Before modifying anything** (data, report content, or style), render the example report with the anonymized built-in data to ensure your system is set up correctly.
+**Before modifying anything** (data, report content, or style), render
+the example report with the anonymized built-in data to ensure your
+system is set up correctly.
 
-First, open `prepare-data.R`. Click the `Source` button to run the entire script to prepare the example data for use in the reports.
+First, open `prepare-data.R`. Click the `Source` button to run the
+entire script to prepare the example data for use in the reports.
 
-![](../man/figures/source-prepare-data.png){fig-alt="prepare-data.R script open with box around the RStudio Source script button and arrow leading to textbox instructing 'Source the prepare-data.R script to generate data-processed.RDS to be used in the Quarto template.'" width="100%"}
-
-Once you have the `data-processed.rds` file in the `data` subfolder of your project, open `01_producer-report.qmd`. Click the `Render` button to generate an HTML report or the `down arrow` (▼) to open a drop down menu to choose between HTML or MS Word. Try rendering the example report in both formats.
-
-Optionally, you can check the `Render on Save` option to automatically re-render the report whenever you save the document.
-
-![](../man/figures/render.png){width="80%" fig-alt="RStudio Quarto Render button with a dropdown for HTML and MS Word. Render on Save option is checked."}
-
-If the rendered report doesn't immediately open, you can find it in your project directory with the same name as the main Quarto `.qmd` file (`01_producer-report.qmd`). Newly rendered files can usually be found at the bottom of the files pane.
-
-![](../man/figures/rendered-report-location.png){fig-alt="RStudio screenshot of files pane with boxes around the project directory path, the template 01_producer-report.qmd file, and the rendered report 01_producer-report.html" width="40%"}
-
-It should take about one minute to render a single example report.
+![](../man/figures/source-prepare-data.png){fig-alt="prepare-data.R script open with box around the RStudio Source script button and arrow leading to textbox instructing 'Source the prepare-data.R script to generate data-processed.RDS to be used in the Quarto template.'"
+width="100%"}
 
 <details closed>
 
-<summary>Demo videos</summary>
+<summary>Demo video</summary>
 
-**HTML**
-
-<iframe src="https://drive.google.com/file/d/1c1gMBT8j5oF-CNyL9FyTfzPqSTQCGEIJ/preview" width="640" height="360" allow="autoplay; fullscreen;">
-
-</iframe>
-
-**MS Word**
-
-<iframe src="https://drive.google.com/file/d/1jZxmmtS-SYdvNQoG2teOTLBkyneDB9v_/preview" width="640" height="360" allow="autoplay">
+<iframe src="https://drive.google.com/file/d/1MVGeO2Z-K5J98QFMYDa3Hgg9Oh3tB5_d/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 
 </details>
 
-**See the [rendered example reports](https://wa-department-of-agriculture.github.io/soils/articles/examples.html).**
+Once you have the `data-processed.rds` file in the `data` subfolder of
+your project, open `01_producer-report.qmd`. Click the `Render` button
+to generate an HTML report or the `down arrow` (▼) to open a drop down
+menu to choose between HTML or MS Word. Try rendering the example report
+in both formats.
+
+Optionally, you can check the `Render on Save` option to automatically
+re-render the report whenever you save the document.
+
+![](../man/figures/render.png){width="80%"
+fig-alt="RStudio Quarto Render button with a dropdown for HTML and MS Word. Render on Save option is checked."}
+
+If the rendered report doesn't immediately open, you can find it in your
+project directory with the same name as the main Quarto `.qmd` file
+(`01_producer-report.qmd`). Newly rendered files can usually be found at
+the bottom of the files pane.
+
+![](../man/figures/rendered-report-location.png){fig-alt="RStudio screenshot of files pane with boxes around the project directory path, the template 01_producer-report.qmd file, and the rendered report 01_producer-report.html"
+width="40%"}
+
+It should take about one minute to render a single example report.
+
+## Video demos
+
+**HTML**
+
+<iframe src="https://drive.google.com/file/d/1e6po37LJUMKOwz-F-iaViKxj-XdSEqVE/preview" width="640" height="360" allow="autoplay; fullscreen;">
+
+</iframe>
+
+**MS Word**
+
+<iframe src="https://drive.google.com/file/d/1EFpD_PIpRU5dAot6K3wiUntBKHJFUKth/preview" width="640" height="360" allow="autoplay">
+
+</iframe>
+
+**See the [rendered example
+reports](https://wa-department-of-agriculture.github.io/soils/articles/examples.html).**

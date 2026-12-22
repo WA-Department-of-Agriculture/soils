@@ -13,12 +13,11 @@ format_issues(issues, output = c("cli", "ui"))
 }
 \value{
 \itemize{
-\item \code{"cli"}: prints formatted messages; errors trigger \code{cli_abort()},
-warnings trigger \code{cli_warn()}. Returns invisibly.
+\item \code{"cli"}: prints formatted messages with \code{cli_inform()}. Returns invisibly.
 \item \code{"ui"}: returns the issue list with ANSI formatting removed.
 }
 }
 \description{
-Converts a list of validation issues into formatted output suitable
-for either console (\code{cli}) or Shiny UI contexts.
+Converts a list of validation issues into formatted output suitable for
+either console (\code{cli}) or Shiny UI contexts.
 }

@@ -23,8 +23,7 @@ validation issues are reported.}
 }
 \value{
 A data frame with a \code{texture} column containing USDA soil texture
-classes when sufficient data are available. Soil fraction columns may be
-completed (if partially missing) and are rounded to whole numbers.
+classes when sufficient data are available.
 }
 \description{
 Validates soil particle-size fractions (\code{sand_percent}, \code{silt_percent},

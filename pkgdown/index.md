@@ -124,7 +124,7 @@ project**](https://wa-department-of-agriculture.github.io/soils/articles/project
 tutorial. Choose between two report templates: **English** or
 **Spanish**.
 
-<iframe src="https://drive.google.com/file/d/1LsuC4YR0rXjBUEk4eeoIaoYbaLGcARzr/preview" width="640" height="360" allow="autoplay">
+<iframe src="https://drive.google.com/file/d/1MxwgJLds5jshWuacTH1WuTnRzfxz_RWg/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 
@@ -137,15 +137,19 @@ tutorial.
 See the [**rendered example
 reports**](https://wa-department-of-agriculture.github.io/soils/articles/examples.html).
 
-### HTML
+### Source `prepare-data.R`
 
-<iframe src="https://drive.google.com/file/d/1c1gMBT8j5oF-CNyL9FyTfzPqSTQCGEIJ/preview" width="640" height="360" allow="autoplay">
+<iframe src="https://drive.google.com/file/d/1MVGeO2Z-K5J98QFMYDa3Hgg9Oh3tB5_d/preview" width="640" height="360" allow="autoplay">
+
+### Render to HTML
+
+<iframe src="https://drive.google.com/file/d/1e6po37LJUMKOwz-F-iaViKxj-XdSEqVE/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 
-### MS Word
+### Render to MS Word
 
-<iframe src="https://drive.google.com/file/d/1jZxmmtS-SYdvNQoG2teOTLBkyneDB9v_/preview" width="640" height="360" allow="autoplay">
+<iframe src="https://drive.google.com/file/d/1EFpD_PIpRU5dAot6K3wiUntBKHJFUKth/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 
@@ -163,7 +167,7 @@ all reports, follow along with these tutorials:
 - [**Render your
   reports**](https://wa-department-of-agriculture.github.io/soils/articles/render.html)
 
-<iframe src="https://drive.google.com/file/d/1J4NpFpV2iv6f3S4PcS5Hw1jA3KPZgzIU/preview" width="640" height="360" allow="autoplay">
+<iframe src="https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 

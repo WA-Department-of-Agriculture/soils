@@ -14,21 +14,32 @@ knitr::opts_chunk$set(
 )
 ```
 
-There are two ways to create a {soils} project. The below examples create a project titled "soils-demo". Replace this name with what you'd like the project and directory to be named.
+There are two ways to create a {soils} project. The below examples
+create a project titled "soils-demo". Replace this name with what you'd
+like the project and directory to be named.
 
 ## Option 1. RStudio project wizard
 
-The RStudio user interface is the easiest and recommended way to create a new {soils} project.
+The RStudio user interface is the easiest and recommended way to create
+a new {soils} project.
 
-`Open RStudio` \> `File` \> `New Project` \> `New Directory` \> **`Quarto Soil Health Report`**
+`Open RStudio` \> `File` \> `New Project` \> `New Directory` \>
+**`Quarto Soil Health Report`**
 
-![](../man/figures/project-wizard-1.png){width="70%" fig-alt="Screenshot of RStudio New Project Wizard with Quarto Soil Health Report selected."}
+![](../man/figures/project-wizard-1.png){width="70%"
+fig-alt="Screenshot of RStudio New Project Wizard with Quarto Soil Health Report selected."}
 
-Enter your desired directory name, browse to where you want the project to live, choose which template to use (currently the options are *English* or *Spanish*), and check whether you want the project to open in a new RStudio session.
+Enter your desired directory name, browse to where you want the project
+to live, choose which template to use (currently the options are
+*English* or *Spanish*), and check whether you want the project to open
+in a new RStudio session.
 
-![](../man/figures/project-wizard-2.png){width="70%" fig-alt="Screenshot of RStudio New Project Wizard for Quarto Soil Health Report. Enter directory name, path, choose which template type to use, and check whether you want the project to open in a new RStudio session."}
+![](../man/figures/project-wizard-2.png){width="70%"
+fig-alt="Screenshot of RStudio New Project Wizard for Quarto Soil Health Report. Enter directory name, path, choose which template type to use, and check whether you want the project to open in a new RStudio session."}
 
-The new RStudio project will open with `prepare-data.R`, `01_producer-report.qmd`, and `render-reports.R`. The rest of the project files will appear in the files pane.
+The new RStudio project will open with `prepare-data.R`,
+`01_producer-report.qmd`, and `render-reports.R`. The rest of the
+project files will appear in the files pane.
 
 ![](../man/figures/new-project.png){fig-alt="Screenshot of new RStudio project called demo-soils. An R script called prepare-data.R is open, and tabs are shown for the parameterized Quarto template called 01_producer-report.qmd and an R script called render_reports.R that renders all reports at once. The files pane is open with a project directory with Quarto template files, example data, images, R scripts, and styling resources."}
 
@@ -36,7 +47,7 @@ The new RStudio project will open with `prepare-data.R`, `01_producer-report.qmd
 
 <summary>Demo video</summary>
 
-<iframe src="https://drive.google.com/file/d/1LsuC4YR0rXjBUEk4eeoIaoYbaLGcARzr/preview" width="640" height="360" allow="autoplay">
+<iframe src="https://drive.google.com/file/d/1MxwgJLds5jshWuacTH1WuTnRzfxz_RWg/preview" width="640" height="360" allow="autoplay">
 
 </iframe>
 
@@ -44,19 +55,22 @@ The new RStudio project will open with `prepare-data.R`, `01_producer-report.qmd
 
 ## Option 2. RStudio console
 
-Run the below code in your console to create a {soils} project called "soils-demo" in your default working directory.
+Run the below code in your console to create a {soils} project called
+"soils-demo" in your default working directory.
 
 ```{r, eval=FALSE}
 soils::create_soils(path = "soils-demo")
 ```
 
-The following will print in your console. Note the location of your new project.
+The following will print in your console. Note the location of your new
+project.
 
 ![](../man/figures/create-soils.png){fig-alt="Output from running soils::create_soils(path = 'soils-demo') in the RStudio console"}
 
 ## Project structure
 
-Both options will create and launch a new RStudio project with the below files.
+Both options will create and launch a new RStudio project with the below
+files.
 
 <details closed>
 
@@ -91,3 +105,6 @@ Both options will create and launch a new RStudio project with the below files.
 ```
 
 </details>
+
+</iframe>
+

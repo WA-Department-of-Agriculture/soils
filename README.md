@@ -124,7 +124,7 @@ project**](https://wa-department-of-agriculture.github.io/soils/articles/project
 tutorial. Choose between two report templates: **English** or
 **Spanish**.
 
-[create-soils.webm](https://github.com/WA-Department-of-Agriculture/soils/assets/95007373/12a01cf7-0efc-4948-b41e-a826dd86e6f6)
+https://github.com/user-attachments/assets/f716bd8c-1705-4ebd-8b1a-f826596a23fe
 
 ## 2. Render the example reports
 
@@ -135,13 +135,17 @@ tutorial.
 See the [**rendered example
 reports**](https://wa-department-of-agriculture.github.io/soils/articles/examples.html).
 
-### HTML
+### Source `prepare-data.R`
 
-[render-html.webm](https://github.com/WA-Department-of-Agriculture/soils/assets/95007373/a1f680a0-bed4-495a-aae7-ba85a9fa22e3)
+https://github.com/user-attachments/assets/c5efd547-0e4a-4d33-889b-cbbb3e023e53
 
-### MS Word
+### Render to HTML
 
-[render-docx.webm](https://github.com/WA-Department-of-Agriculture/soils/assets/95007373/a617fee6-a53b-4772-ac3b-bf8d48f8fc5b)
+https://github.com/user-attachments/assets/1273d0b1-d0c8-446c-963e-3c40a0646f93
+
+### Render to MS Word
+
+https://github.com/user-attachments/assets/71769048-41b7-4856-b9be-8dbc612b4c97
 
 ## 3. Create reports with your own data
 
@@ -157,7 +161,7 @@ all reports, follow along with these tutorials:
 - [**Render your
   reports**](https://wa-department-of-agriculture.github.io/soils/articles/render.html)
 
-[render-reports.webm](https://github.com/WA-Department-of-Agriculture/soils/assets/95007373/b796f674-ed90-4d57-bed3-85b58c399c8f)
+https://github.com/user-attachments/assets/3fd206fc-51a0-47bf-8a1a-5487ca39e5d7
 
 # Troubleshooting and Feedback
 

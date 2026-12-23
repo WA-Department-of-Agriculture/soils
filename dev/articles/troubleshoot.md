@@ -8,11 +8,30 @@ environment.
 
 Errors can occur from:
 
+- Data issues
+
 - R code issues
 
 - Quarto document issues
 
 - Environment issues
+
+## Data issues
+
+Run `prepare-data.R` before rendering, and again whenever your data or
+data dictionary change. It checks your inputs and creates
+`data/data-processed.rds`, which the report template uses.
+
+If the checks find problems, review the **Issues** tab of the
+spreadsheet:
+
+- **Errors** must be fixed before you can proceed to data processing.
+
+- **Warnings** should be carefully reviewed, but don’t stop you from
+  proceeding.
+
+Fix the data and data dictionary source files (`.xlsx` or `.csv`) and
+then rerun `prepare-data.R`.
 
 ## What to do when the report fails to render?
 
@@ -44,32 +63,33 @@ help](#get-help) section.
 4.  Once the error is fixed and the chunk runs successfully, try
     rendering the report again.
 
-To demonstrate, add a typo in the data file name (`washi-dataa.csv`
-instead of `washi-data.csv`) and try rendering.
+To demonstrate, add a typo in the data file name
+(`data/data-processe.rds` instead of `data/data-processed.rds`) and try
+rendering.
 
 1.  The Background Jobs pane of RStudio opened with an error message
     telling us the location and sequence of calls that led to the
     function that errored.
 
-    Now we know rendering failed at lines 57-66 in the `load-data` chunk
-    because of the
-    [`read.csv()`](https://rdrr.io/r/utils/read.table.html) function.
+    Now we know rendering failed at lines 98-105 in the `load-data`
+    chunk because of the
+    [`readRDS()`](https://rdrr.io/r/base/readRDS.html) function.
 
 ``` r
 processing file: 01_producer-report.qmd
-1/61                                    
-2/61 [setup]                            
-3/61                                    
-4/61 [load-data]                        
+  |....                              |  13% [load-data]                        
 
-Quitting from lines 57-66 [load-data] (01_producer-report.qmd)
-Error in `file()`:
+Error in `gzfile()`:
 ! cannot open the connection
 Backtrace:
- 1. utils::read.csv(...)
- 2. utils::read.table(...)
- 3. base::file(file, "rt")
+    ▆
+ 1. └─base::readRDS("data/data-processe.rds")
+ 2.   └─base::gzfile(file, "rb")
+
+Quitting from 01_producer-report.qmd:98-105 [load-data]
+                                                                                                                              
 Execution halted
+WARN: Error encountered when rendering files
 ```
 
 2.  Clear the environment by restarting the R session.
@@ -78,20 +98,16 @@ Execution halted
     specific error message informing us that `washi-dataa.csv` doesn’t
     exist in the `data` folder.
 
-    Fix the typo by removing the extra `a`.
+    Fix the typo by adding the missing `d`.
 
 ``` r
-> # Load lab results
-> data <- read.csv(
-+   here::here("data/washi-dataa.csv"),
-+   check.names = FALSE,
-+   encoding = "UTF-8"
-+ )
-Error in file(file, "rt") : cannot open the connection
-In addition: Warning message:
-In file(file, "rt") :
-  cannot open file 'C:/Users/jryan/Documents/R/projects/soils-demo/data/washi-dataa.csv': 
-No such file or directory
+> # Create data-processed.rds in prepare-data.R.
+> input <- readRDS("data/data-processe.rds")
+Error in gzfile(file, "rb") : cannot open the connection
+In addition: 
+Warning message:
+In gzfile(file, "rb") :
+  cannot open compressed file 'data/data-processe.rds', probable reason 'No such file or directory'
 ```
 
 4.  Rerun the chunk. If successful, try rendering the report.
@@ -129,9 +145,13 @@ Rendering fails and we get the following error message telling us we
 have bad indentation at line 9, column 8.
 
 ``` yaml
-ERROR: YAMLError: bad indentation of a mapping entry at line 9, column 8:
-       year: 2023
-           ^
+ERROR: YAMLException: bad indentation of a mapping entry (9:8)
+
+  6 | # EDIT: Choose a valid producer_id/yea ...
+  7 | params:
+  8 |   producer_id: GEH01
+  9 |    year: 2024
+----------
 ```
 
 To fix this, delete the extra space and make sure the entries under
@@ -147,10 +167,10 @@ primer](https://wa-department-of-agriculture.github.io/soils/articles/quarto.htm
 Check the working directory is what you expect by including
 [`getwd()`](https://rdrr.io/r/base/getwd.html) in the `setup` chunk.
 Running the chunk interactively prints
-`"C:/Users/jryan/Documents/R/projects/soils-demo"` in the console, while
-rendering the report prints
-`"[1] "C:/Users/jryan/Documents/R/projects/soils-demo/template"` in the
-report.
+`"C:/Users/jadey.ryan/Documents/R/projects/soils-demo"` in the console,
+while rendering the report prints
+`"[1] "C:/Users/jadey.ryan/Documents/R/projects/soils-demo/template"` in
+the report.
 
 Sometimes the report won’t error, but won’t look as expected. For
 example, if we move all `.qmd` files into a subfolder called `template`,
@@ -186,19 +206,25 @@ report but errors when running interactively.
 
 ### Invalid parameter values
 
-The parameter values set in the YAML header must exist in your data. Fix
-this error by either changing `params` in the YAML or by adding the
-sample results for that `producer_id` and `year` to your data.
+The `producer_id` and `year` set in the YAML header must exist in your
+processed data. Fix this error by either changing `params` in the YAML
+or by adding the sample results for that `producer_id` and `year` to
+your data and rerunning `prepare-data.R`.
 
-Rendering the report with an invalid `producer_id` and `year`
-combination results in the following error message.
+Rendering with invalid parameters results in an error message like this:
 
-    Quitting from lines 206-249 [get-producer-info] (01_producer-report.qmd)
     Error:
     ℹ Update `params` in YAML to a valid `producer_id` and `year` combo.
-    ✖ `Abc` and `2023` must exist in your data.
+    ✖ `fake_producer_id` and `2024` must exist in your data.
     Backtrace:
+        ▆
+     1. └─cli::cli_abort(...)
+     2.   └─rlang::abort(...)
+
+    Quitting from 01_producer-report.qmd:109-146 [get-producer-info]
+                                                                                                                                  
     Execution halted
+    WARN: Error encountered when rendering files
 
 ### Duplicate chunk labels
 
@@ -212,6 +238,7 @@ with this error.
     processing file: 01_producer-report.qmd
     Error in parse_block(g[-1], g[1], params.src, markdown_mode) : 
       Duplicate chunk label 'setup', which has been used for the chunk:
+    library(soils)
 
 ### `create-measurement-group-sections` chunk
 
@@ -257,14 +284,13 @@ correctly passed to the `envir` argument, resulting in the
 
 If the report quit from this chunk, it will likely still give you
 `` Error in `purrr::map_chr(): ``. Below this, the message may provide
-further details such as `` Caused by error `function()`: ``.
+further details such as `` Caused by error in `function()`: ``.
 
 1.  Restart R.
 2.  In `01_producer-report.qmd`, interactively run all chunks up until
     this one to load the data into your environment.
-3.  Open `02_section-template.qmd` and uncomment the `troubleshoot`
-    chunk or assign one of your measurement groups to a variable named
-    `group`.
+3.  Open `02_section-template.qmd` then uncomment and run the `group`
+    variable assignment in the first code chunk.
 4.  Interactively run each code chunk as described in the [R code
     issues](#r-code-issues) troubleshooting steps to figure out what
     errors in this child document.
@@ -292,4 +318,8 @@ further details such as `` Caused by error `function()`: ``.
   issue](https://github.com/WA-Department-of-Agriculture/soils/issues/new/choose)
   with a detailed description of the issue or suggestion. This is
   preferred so others may benefit from the public documentation.
-  Otherwise, email <jryan@agr.wa.gov>.
+
+- You may also submit an issue or feedback through this [Survey123
+  Form](https://arcg.is/1SivyS3).
+
+- Otherwise, email <jadey.ryan@agr.wa.gov> or <washi@agr.wa.gov>.

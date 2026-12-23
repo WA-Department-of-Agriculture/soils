@@ -20,7 +20,7 @@ make_static_map(
 
 - df:
 
-  Dataframe containing at minimum `longitude` and `latitude` columns.
+  Data frame containing at minimum `longitude` and `latitude` columns.
 
 - label:
 

@@ -1,6 +1,6 @@
 # Prepare data for interactive mapping
 
-Prepare a dataframe for use in interactive maps by creating formatted
+Prepare a data frame for use in interactive maps by creating formatted
 label and popup columns from user-specified variables. This function is
 intended for use prior to
 [`make_interactive_map()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/make_interactive_map.md).

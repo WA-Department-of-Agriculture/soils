@@ -11,7 +11,7 @@
   project](https://wa-department-of-agriculture.github.io/soils/dev/articles/project.md):
 - [Render the example
   reports](https://wa-department-of-agriculture.github.io/soils/dev/articles/render-example.md):
-- [Import your
+- [Prepare your
   data](https://wa-department-of-agriculture.github.io/soils/dev/articles/data.md):
 - [Customize &
   write](https://wa-department-of-agriculture.github.io/soils/dev/articles/customize.md):

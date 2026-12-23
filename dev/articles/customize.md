@@ -79,7 +79,7 @@ the sample depth:
 
 `01_producer-report.qmd` calls `02_secion-template.qmd` as a child
 document to generate a section for each `measurement_group` defined in
-the `data-dictionary.csv`. You shouldn’t need to edit
+your data dictionary. You shouldn’t need to edit
 `02_secion-template.qmd` unless you want more advanced customization.
 
 ## Style and theme

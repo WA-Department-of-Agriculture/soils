@@ -2,6 +2,8 @@
 
 ## soils (development version)
 
+## soils 1.1.0
+
 - Remove `field_name` as a required column and adjust templates, example
   data, and vignettes.
 
@@ -19,7 +21,7 @@
   - Data upload no longer requires a pre-existing `texture` column.
 
     - Added new texture helpers:
-      [`validate_texture_fractions()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/validate_texture_fractions.md),
+      [`check_texture_fractions()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/check_texture_fractions.md),
       [`complete_texture_fractions()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/complete_texture_fractions.md),
       and
       [`classify_texture()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/classify_texture.md).
@@ -101,6 +103,11 @@
     to each average, which may be fewer than the total samples for some
     measurements now that qualitative measurements are coerced to
     numeric.
+
+  - Added a warning during data validation if there are more than 8
+    measurements within a measurement group to avoid squished tables and
+    plots
+    ([\#18](https://github.com/WA-Department-of-Agriculture/soils/issues/18)).
 
 ## soils 1.0.1
 

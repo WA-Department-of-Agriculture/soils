@@ -114,6 +114,7 @@ The below code is in the `create-measurement-group-sections` code chunk
 of `01_producer-report.qmd`.
 
 ``` r
+
 sections <- purrr::map_chr(measurement_groups, \(group) {     # <1>
   knitr::knit_child(
     input = "02_section-template.qmd",

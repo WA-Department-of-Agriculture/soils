@@ -66,6 +66,7 @@ Install the development version of {soils} from our
 [r-universe](https://wa-department-of-agriculture.r-universe.dev/) with:
 
 ``` r
+
 install.packages(
   "soils",
   repos = c("https://wa-department-of-agriculture.r-universe.dev")
@@ -75,6 +76,7 @@ install.packages(
 Or install from GitHub with [{pak}](https://pak.r-lib.org/index.html):
 
 ``` r
+
 # Uncomment the below line if {pak} is not installed.
 # install.packages("pak")
 pak::pak("WA-Department-of-Agriculture/soils")
@@ -83,6 +85,7 @@ pak::pak("WA-Department-of-Agriculture/soils")
 Load the example datasets and functions with:
 
 ``` r
+
 library(soils)
 ```
 
@@ -109,6 +112,9 @@ project**](https://wa-department-of-agriculture.github.io/soils/articles/project
 tutorial. Choose between two report templates: **English** or
 **Spanish**.
 
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1MxwgJLds5jshWuacTH1WuTnRzfxz_RWg/preview&followup=https://drive.google.com/file/d/1MxwgJLds5jshWuacTH1WuTnRzfxz_RWg/preview&ec=GAZAGQ)
+
 ## 2. Render the example reports
 
 Follow along in the [**Render the example
@@ -118,29 +124,48 @@ tutorial.
 See the [**rendered example
 reports**](https://wa-department-of-agriculture.github.io/soils/articles/examples.html).
 
-### HTML
+### Source `prepare-data.R`
 
-### MS Word
+### Render to HTML
+
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1e6po37LJUMKOwz-F-iaViKxj-XdSEqVE/preview&followup=https://drive.google.com/file/d/1e6po37LJUMKOwz-F-iaViKxj-XdSEqVE/preview&ec=GAZAGQ)
+
+### Render to MS Word
+
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1EFpD_PIpRU5dAot6K3wiUntBKHJFUKth/preview&followup=https://drive.google.com/file/d/1EFpD_PIpRU5dAot6K3wiUntBKHJFUKth/preview&ec=GAZAGQ)
 
 ## 3. Create reports with your own data
 
 To use your own data, customize the reports for your project, and render
 all reports, follow along with these tutorials:
 
-- [**Import
+- [**Prepare your
   data**](https://wa-department-of-agriculture.github.io/soils/articles/data.html)
 
 - [**Customize &
   write**](https://wa-department-of-agriculture.github.io/soils/articles/customize.html)
 
-- [**Render
+- [**Render your
   reports**](https://wa-department-of-agriculture.github.io/soils/articles/render.html)
 
-## Troubleshooting
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview&followup=https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview&ec=GAZAGQ)
 
-As you edit the content, errors are bound to occur. Read [**tips and
-workflows for
-troubleshooting**](https://wa-department-of-agriculture.github.io/soils/articles/troubleshoot.html)
+# Troubleshooting and Feedback
+
+Read [**tips and workflows for
+troubleshooting**](https://wa-department-of-agriculture.github.io/soils/articles/troubleshoot.html).
+
+If you have need help or would like to provide feedback, you may:
+
+- Open a [new
+  issue](https://github.com/WA-Department-of-Agriculture/soils/issues/new/choose)
+  on GitHub,
+- Submit an issue or feedback using this [Survey123
+  Form](https://arcg.is/1SivyS3), or
+- Email <jadey.ryan@agr.wa.gov> or <washi@agr.wa.gov>.
 
 # Acknowledgement and citation
 
@@ -191,10 +216,24 @@ the USDA NRCS Innovation in Conservation program, led by Viva Farms
 - [`create_soils()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/create_soils.md)
   : Create a project directory for generating soil health reports
 
-## Data wrangling
+## Read, validate, and process data
 
+- [`read_soils_input()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/read_soils_input.md)
+  : Read soils input data
+- [`check_input_structure()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/check_input_structure.md)
+  : Validate input structure
+- [`run_all_checks()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/run_all_checks.md)
+  : Run all validation checks
+- [`create_issue_xlsx()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/create_issue_xlsx.md)
+  : Create an Excel validation report with conditional formatting
+- [`process_data()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/process_data.md)
+  : Process validated soil health data for reporting
 - [`classify_texture()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/classify_texture.md)
   : Classify USDA soil texture from particle-size fractions
+- [`get_texture_group()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/get_texture_group.md)
+  : Get the texture measurement group
+- [`sync_dictionary_texture()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/sync_dictionary_texture.md)
+  : Synchronize dictionary with texture measurements
 - [`get_n_texture_by_var()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/get_n_texture_by_var.md)
   **\[deprecated\]** : Calculate number of samples and most frequent
   texture (deprecated)
@@ -202,6 +241,13 @@ the USDA NRCS Innovation in Conservation program, led by Viva Farms
   : Summarize samples across the project
 - [`summarize_by_var()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/summarize_by_var.md)
   : Summarize producer's samples with averages by grouping variable
+- [`format_issues()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/format_issues.md)
+  : Format validation issues for CLI or UI output
+
+## Render reports
+
+- [`render_reports()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/render_reports.md)
+  : Render producer reports in batch
 
 ## Map
 
@@ -246,7 +292,7 @@ the USDA NRCS Innovation in Conservation program, led by Viva Farms
 ## Tables
 
 - [`make_ft()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/make_ft.md)
-  : Make a flextable with column names from another dataframe
+  : Make a flextable with column names from another data frame
 - [`unit_hline()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/unit_hline.md)
   : Add bottom border to specific columns in flextable
 - [`format_ft_colors()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/format_ft_colors.md)
@@ -261,7 +307,7 @@ the USDA NRCS Innovation in Conservation program, led by Viva Farms
 ## Helpers
 
 - [`convert_to_numeric()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/convert_to_numeric.md)
-  : Convert measurement columns to numeric and warn
+  : Convert measurement columns to numeric
 - [`is_column_empty()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/is_column_empty.md)
   : Check if a column is empty
 - [`has_complete_row()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/has_complete_row.md)
@@ -294,7 +340,7 @@ the USDA NRCS Innovation in Conservation program, led by Viva Farms
   project](https://wa-department-of-agriculture.github.io/soils/dev/articles/project.md):
 - [Render the example
   reports](https://wa-department-of-agriculture.github.io/soils/dev/articles/render-example.md):
-- [Import your
+- [Prepare your
   data](https://wa-department-of-agriculture.github.io/soils/dev/articles/data.md):
 - [Customize &
   write](https://wa-department-of-agriculture.github.io/soils/dev/articles/customize.md):

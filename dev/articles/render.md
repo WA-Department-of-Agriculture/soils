@@ -4,11 +4,16 @@ Render a single report at a time with the RStudio user interface, or
 programmatically render all reports (for all producers and in all
 formats) with the `render_reports.R` script.
 
-## Using RStudio
+Both approaches use your processed data. Before rendering, run
+`prepare-data.R` to create `data/data-processed.rds`. Run it again
+whenever your data or data dictionary change. If it reports errors, fix
+them and rerun before rendering. Carefully review any warnings.
 
-To generate and preview the report with the default parameters[¹](#fn1),
-use the `Render` button or keyboard shortcut (`Ctrl + Shift + K`). Use
-this workflow to quickly iterate on content and style. For HTML reports,
+## One at a time using RStudio
+
+To generate and preview the report with the default parameters[^1], use
+the `Render` button or keyboard shortcut (`Ctrl + Shift + K`). Use this
+workflow to quickly iterate on content and style. For HTML reports,
 check the `Render on Save` option to automatically update the preview
 whenever you save the document.
 
@@ -19,43 +24,54 @@ reports**](https://wa-department-of-agriculture.github.io/soils/articles/render-
 tutorial provides additional details on rendering reports with the
 RStudio user interface.
 
-## Using `render_reports.R`
+## All at once using `render-reports.R`
 
-`render-reports.R` creates a dataframe and then uses
-[`purrr::pwalk()`](https://purrr.tidyverse.org/reference/pmap.html) to
-iterate over each row, rendering all reports in both HTML and MS Word
-formats. After rendering, all reports are moved to a folder called
-`reports` in the project directory.
+`render-reports.R` reads the processed data and passes it to
+[`soils::render_reports()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/render_reports.md),
+which generates the reports in both HTML and MS Word formats and then
+moves them to a folder called `reports` in the project directory.
 
-1.  Edit `render_reports.R` to read in the same dataset in the
-    `load-data` chunk of `01_producer-report.qmd`. For example, if your
-    dataset is called `my-data.csv`, replace `washi-data.csv` with
-    `my-data.csv` in Line 11.
+1.  Run `prepare-data.R`, if you haven’t since your data last changed.
 
-2.  Click `Source` to run this script and generate all reports in all
-    formats at once.
+2.  Open `render-reports.R` and click `Source` to generate all reports
+    in all formats at once.
 
-![](../reference/figures/render-reports.png)
+### Render a subset of reports
 
-**Optionally**, to render reports for only a subset of producers, filter
-the dataframe to include only this subset. The last line of the below
-code block demonstrates how to filter the data to three specific
-producers.
+To render reports for only a subset of producers, filter the data to
+include only this subset. The example below renders reports only for two
+producers from 2024.
 
 ``` r
-# EDIT: Replace `washi-data.csv` with the name of the same dataset used in
-# 01_producer-report.qmd.
-data <- read.csv(
-  here::here("data/washi-data.csv"),
-  check.names = FALSE,
-  encoding = "UTF-8"
-) |> 
-  dplyr::filter(producer_id %in% c("WUY05", "RHM05", "ENR07"))
+
+# Optional: Filter data to create reports for only a subset of producers
+data <- data |>
+  dplyr::filter(year %in% c(2024) & producer_id %in% c("GEH01", "JFG09"))
 ```
 
-## Video demo of `render-reports.R`
+### Change the formats or output folder
 
-------------------------------------------------------------------------
+Set `formats = "html"` or `formats = "docx"` to render only one format.
 
-1.  The default parameters are the `producer_id` and `year` combination
-    that was set in the YAML header of `01_producer-report.qmd.`
+Change `output_dir` to move the reports to a different folder.
+
+``` r
+
+# Render all reports
+soils::render_reports(
+  data = data,
+  # Formats of reports - interactive HTML and/or static MS Word docx
+  formats = c("html", "docx"),
+  # Directory where rendered reports should be moved.
+  output_dir = "reports"
+)
+```
+
+## Video demo
+
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview&followup=https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview&ec=GAZAGQ)
+
+[^1]: The default parameters are the `producer_id` and `year`
+    combination that was set in the YAML header of
+    `01_producer-report.qmd.`

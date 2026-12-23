@@ -19,7 +19,7 @@ JavaScript code adapted from
 
 - df:
 
-  Dataframe containing `longitude`, `latitude`, `label`, and `popup`
+  Data frame containing `longitude`, `latitude`, `label`, and `popup`
   columns. See
   [`prep_for_map()`](https://wa-department-of-agriculture.github.io/soils/dev/reference/prep_for_map.md)
   for details.

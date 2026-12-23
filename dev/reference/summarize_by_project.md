@@ -12,7 +12,7 @@ summarize_by_project(results_long)
 
 - results_long:
 
-  Dataframe in tidy, long format with columns: `sample_id`,
+  Data frame in tidy, long format with columns: `sample_id`,
   `measurement_group`, `abbr`, `value`.
 
 ## Value

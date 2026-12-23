@@ -12,13 +12,13 @@ summarize_by_var(results_long, producer_samples, var)
 
 - results_long:
 
-  Dataframe in tidy, long format with columns: `sample_id`,
+  Data frame in tidy, long format with columns: `sample_id`,
   `measurement_group`, `abbr`, and `value`. If a `texture` column is
   present, the most frequent texture (mode) is included in the output.
 
 - producer_samples:
 
-  Dataframe in tidy, long format with columns: `measurement_group`,
+  Data frame in tidy, long format with columns: `measurement_group`,
   `abbr`, `value`.
 
 - var:

@@ -66,6 +66,7 @@ Install the development version of {soils} from our
 [r-universe](https://wa-department-of-agriculture.r-universe.dev/) with:
 
 ``` r
+
 install.packages(
   "soils",
   repos = c("https://wa-department-of-agriculture.r-universe.dev")
@@ -75,6 +76,7 @@ install.packages(
 Or install from GitHub with [{pak}](https://pak.r-lib.org/index.html):
 
 ``` r
+
 # Uncomment the below line if {pak} is not installed.
 # install.packages("pak")
 pak::pak("WA-Department-of-Agriculture/soils")
@@ -83,6 +85,7 @@ pak::pak("WA-Department-of-Agriculture/soils")
 Load the example datasets and functions with:
 
 ``` r
+
 library(soils)
 ```
 
@@ -109,6 +112,9 @@ project**](https://wa-department-of-agriculture.github.io/soils/articles/project
 tutorial. Choose between two report templates: **English** or
 **Spanish**.
 
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1MxwgJLds5jshWuacTH1WuTnRzfxz_RWg/preview&followup=https://drive.google.com/file/d/1MxwgJLds5jshWuacTH1WuTnRzfxz_RWg/preview&ec=GAZAGQ)
+
 ## 2. Render the example reports
 
 Follow along in the [**Render the example
@@ -118,29 +124,48 @@ tutorial.
 See the [**rendered example
 reports**](https://wa-department-of-agriculture.github.io/soils/articles/examples.html).
 
-### HTML
+### Source `prepare-data.R`
 
-### MS Word
+### Render to HTML
+
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1e6po37LJUMKOwz-F-iaViKxj-XdSEqVE/preview&followup=https://drive.google.com/file/d/1e6po37LJUMKOwz-F-iaViKxj-XdSEqVE/preview&ec=GAZAGQ)
+
+### Render to MS Word
+
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1EFpD_PIpRU5dAot6K3wiUntBKHJFUKth/preview&followup=https://drive.google.com/file/d/1EFpD_PIpRU5dAot6K3wiUntBKHJFUKth/preview&ec=GAZAGQ)
 
 ## 3. Create reports with your own data
 
 To use your own data, customize the reports for your project, and render
 all reports, follow along with these tutorials:
 
-- [**Import
+- [**Prepare your
   data**](https://wa-department-of-agriculture.github.io/soils/articles/data.html)
 
 - [**Customize &
   write**](https://wa-department-of-agriculture.github.io/soils/articles/customize.html)
 
-- [**Render
+- [**Render your
   reports**](https://wa-department-of-agriculture.github.io/soils/articles/render.html)
 
-## Troubleshooting
+[Sign
+in](https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview&followup=https://drive.google.com/file/d/1BBeXP6G28Y4E1IY0nJJfw8V0-8jcVh7Q/preview&ec=GAZAGQ)
 
-As you edit the content, errors are bound to occur. Read [**tips and
-workflows for
-troubleshooting**](https://wa-department-of-agriculture.github.io/soils/articles/troubleshoot.html)
+# Troubleshooting and Feedback
+
+Read [**tips and workflows for
+troubleshooting**](https://wa-department-of-agriculture.github.io/soils/articles/troubleshoot.html).
+
+If you have need help or would like to provide feedback, you may:
+
+- Open a [new
+  issue](https://github.com/WA-Department-of-Agriculture/soils/issues/new/choose)
+  on GitHub,
+- Submit an issue or feedback using this [Survey123
+  Form](https://arcg.is/1SivyS3), or
+- Email <jadey.ryan@agr.wa.gov> or <washi@agr.wa.gov>.
 
 # Acknowledgement and citation
 

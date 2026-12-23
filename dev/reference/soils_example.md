@@ -23,7 +23,8 @@ Adapted from `readxl::readxl_example()`.
 
 ``` r
 soils_example()
-#> [1] "df_plot.RDS" "headers.RDS" "tables.RDS" 
+#> [1] "df_plot.RDS"         "headers.RDS"         "required-fields.csv"
+#> [4] "tables.RDS"         
 
 soils_example("df_plot.RDS")
 #> [1] "/home/runner/work/_temp/Library/soils/extdata/df_plot.RDS"

@@ -18,10 +18,13 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Jadey N Ryan <jryan@agr.wa.gov>
+**Maintainer**: Jadey N Ryan <jadey.ryan@agr.wa.gov>
 ([ORCID](https://orcid.org/0009-0004-5998-4697))
 
 Authors:
+
+- Jadey N Ryan <jadey.ryan@agr.wa.gov>
+  ([ORCID](https://orcid.org/0009-0004-5998-4697))
 
 - Molly McIlquham ([ORCID](https://orcid.org/0000-0002-0152-969X))
 

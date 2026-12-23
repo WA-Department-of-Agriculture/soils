@@ -24,7 +24,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/WA-Department-of-Agriculture/soils/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/WA-Department-of-Agriculture/soils/blob/v1.1.0/inst/CITATION)
 
 Ryan JN, McIlquham M, Sarpong KA, Michel LM, Potter TS, Griffin LaHue D,
 Gelardi DL. 2024. Visualize and Report Soil Health Data with {soils}.
